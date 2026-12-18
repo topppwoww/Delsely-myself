@@ -1308,7 +1308,7 @@
       <div class="gate-sub" id="gateSub">DELSELY THE TALENTCENTER</div>
       <div class="gate-cta">
         <span aria-hidden="true">♫</span>
-        <span id="gateLabel">แตะเพื่อเข้าสู่เว็บไซต์</span>
+        <span id="gateLabel">Welcome Delsely</span>
       </div>
       <p class="gate-note">แตะที่ไหนก็ได้เพื่อเข้าเว็บพร้อมเปิดเพลงอัตโนมัติ</p>
     </div>
@@ -2037,7 +2037,7 @@
           </div>
           <div class="field-group" style="margin-top:8px;">
             <label class="field-label" for="cfgGateLabel">ข้อความบนปุ่มเข้าเว็บ</label>
-            <input type="text" id="cfgGateLabel" class="input" placeholder="แตะเพื่อเข้าสู่เว็บไซต์">
+            <input type="text" id="cfgGateLabel" class="input" placeholder="Welcome Delsely">
           </div>
           <div class="toggle-row">
             <span>เปิดเพลงอัตโนมัติเมื่อเข้าเว็บ</span>
@@ -2173,8 +2173,8 @@ window.addEventListener('unhandledrejection', function () {
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'delsely_state_v16';
-  var LEGACY_KEYS = ['delsely_state_v15', 'delsely_state_v14', 'delsely_state_v13', 'delsely_state_v12', 'delsely_state_v11', 'delsely_state_v10', 'delsely_state_v9', 'delsely_state_v8', 'delsely_state_v7', 'delsely_state_v6'];
+  var STORAGE_KEY = 'delsely_state_v17';
+  var LEGACY_KEYS = ['delsely_state_v16', 'delsely_state_v15', 'delsely_state_v14', 'delsely_state_v13', 'delsely_state_v12', 'delsely_state_v11', 'delsely_state_v10', 'delsely_state_v9', 'delsely_state_v8', 'delsely_state_v7', 'delsely_state_v6'];
   var DEFAULT_DISCORD_INVITE = 'https://discord.gg/QhC24tEBH';
   var IDB_NAME = 'delsely_audio_db_v1';
   var IDB_STORE = 'tracks';
@@ -2219,7 +2219,7 @@ window.addEventListener('unhandledrejection', function () {
     customBgUrl: '',
     customBgType: 'image',
     clickToEnterEnabled: true,
-    clickToEnterLabel: 'แตะเพื่อเข้าสู่เว็บไซต์',
+    clickToEnterLabel: 'Welcome Delsely',
     autoplayEnabled: true,
     autoplayFirstTouchUnlock: true,
     autoplayTrackId: '',
@@ -2378,6 +2378,9 @@ window.addEventListener('unhandledrejection', function () {
       if (parsed && parsed.siteConfig && typeof parsed.siteConfig === 'object') {
         state.siteConfig = Object.assign({}, DEFAULT_CONFIG, parsed.siteConfig);
         if (!state.siteConfig.discordInviteUrl) state.siteConfig.discordInviteUrl = DEFAULT_DISCORD_INVITE;
+        if (fromLegacy && state.siteConfig.clickToEnterLabel === 'แตะเพื่อเข้าสู่เว็บไซต์') {
+          state.siteConfig.clickToEnterLabel = DEFAULT_CONFIG.clickToEnterLabel;
+        }
         if (/^blob:/i.test(state.siteConfig.customBgUrl || '')) {
           state.siteConfig.customBgUrl = '';
           state.siteConfig.customBgType = 'image';
@@ -2679,7 +2682,7 @@ window.addEventListener('unhandledrejection', function () {
     setText('heroSubtitle', st);
     setText('gateBrand', t);
     setText('gateSub', st);
-    setText('gateLabel', cfg.clickToEnterLabel || 'แตะเพื่อเข้าสู่เว็บไซต์');
+    setText('gateLabel', cfg.clickToEnterLabel || 'Welcome Delsely');
     setText('footerBrand', t);
     setText('aboutTitle', t + ' COMMUNITY');
     document.title = t + ' — ' + st;
@@ -4179,7 +4182,7 @@ window.addEventListener('unhandledrejection', function () {
       state.siteConfig.clickToEnterEnabled = e.target.checked; saveState();
     });
     document.getElementById('cfgGateLabel').addEventListener('input', function (e) {
-      state.siteConfig.clickToEnterLabel = e.target.value || 'แตะเพื่อเข้าสู่เว็บไซต์';
+      state.siteConfig.clickToEnterLabel = e.target.value || 'Welcome Delsely';
       setText('gateLabel', state.siteConfig.clickToEnterLabel); saveState();
     });
     document.getElementById('cfgAutoplayEnabled').addEventListener('change', function (e) {
